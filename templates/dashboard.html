@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corporate Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 50px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .header { border-bottom: 2px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+        .role-badge { background: #eee; padding: 5px 10px; border-radius: 15px; font-size: 0.8em; font-weight: bold; }
+        .admin { background-color: #ffeeba; color: #856404; }
+        .user { background-color: #d4edda; color: #155724; }
+        .logout-btn { display: inline-block; margin-top: 20px; text-decoration: none; color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Welcome, {{ username }}</h1>
+        
+        {% if role == 'Admin' %}
+            <span class="role-badge admin">CORE INFRASTRUCTURE ADMIN</span>
+        {% else %}
+            <span class="role-badge user">STANDARD USER</span>
+        {% endif %}
+    </div>
+
+    <p>You have successfully authenticated against the LDAP Server.</p>
+
+    {% if role == 'Admin' %}
+        <div style="background: #fff3cd; padding: 15px; border: 1px solid #ffeeba;">
+            <h3>⚠️ Classified Controls</h3>
+            <ul>
+                <li><a href="#">Reboot Mainframe</a></li>
+                <li><a href="#">Manage Users</a></li>
+                <li><a href="#">View System Logs</a></li>
+            </ul>
+        </div>
+    {% else %}
+        <div style="background: #e2e3e5; padding: 15px; border: 1px solid #d6d8db;">
+            <h3>Employee Links</h3>
+            <ul>
+                <li><a href="#">View Payslip</a></li>
+                <li><a href="#">Submit Ticket</a></li>
+            </ul>
+        </div>
+    {% endif %}
+
+    <a href="/logout" class="logout-btn">← Log Out</a>
+</div>
+
+</body>
+</html>
