@@ -5,8 +5,8 @@ services:
     image: bitnamilegacy/openldap:latest
     container_name: my_fake_ad
     ports:
-      - "389:1389"  # Maps your laptop's port 389 to the container's port 1389
-      - "636:1636"  # SSL port (we won't use it yet, but good to have)
+      - "389:1389"  
+      - "636:1636"  
     environment:
       - LDAP_ROOT=dc=example,dc=com
       - LDAP_ADMIN_USERNAME=admin
